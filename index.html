@@ -93,10 +93,12 @@ body {
 .card-sm { padding: 16px 20px; border-radius: var(--radius); }
 
 /* ── ESDA SECTION ── */
-.esda-layout { display: grid; grid-template-columns: 1fr 220px; gap: 20px; }
-@media(max-width:720px){ .esda-layout { grid-template-columns: 1fr; } }
+.esda-layout { display: flex; flex-direction: column; gap: 20px; }
+@media(max-width:720px){ .esda-layout { flex-direction: column; } }
 
-.esda-controls { display: flex; flex-direction: column; gap: 14px; }
+.esda-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media(max-width:720px){ .esda-controls { grid-template-columns: 1fr; } }
+.esda-interp { grid-column: 1 / -1; }
 .ctrl-box { background: var(--bg3); border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--border); }
 .ctrl-title { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
 
@@ -157,7 +159,7 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.3); }
 }
 .info-box strong { color: var(--teal); }
 
-.vikor-results { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+.vikor-results { display: flex; flex-direction: column; gap: 8px; max-height: 620px; overflow-y: auto; padding-right: 4px; }
 .vikor-results::-webkit-scrollbar { width: 4px; }
 .vikor-results::-webkit-scrollbar-track { background: var(--bg2); }
 .vikor-results::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
@@ -287,7 +289,7 @@ footer .brand { color: var(--teal); font-weight: 600; }
           <div class="ctrl-title">Distribusi Saat Ini</div>
           <div class="esda-stats" id="esda-stats"></div>
         </div>
-        <div class="card card-sm" style="font-size:12px;color:var(--muted);line-height:1.7;">
+        <div class="card card-sm esda-interp" style="font-size:12px;color:var(--muted);line-height:1.7;">
           <strong style="color:var(--text);display:block;margin-bottom:4px;">Interpretasi</strong>
           Titik <strong style="color:var(--teal)">teal/biru</strong> di kuadran <em>Low Suplai – High Demand</em> adalah kandidat Blue Ocean: pasar ramai tapi kompetitor rendah.
         </div>
@@ -467,7 +469,7 @@ let thX = 50, thY = 50;
 let drawnPts = [];
 const dpr = window.devicePixelRatio || 1;
 let W, H;
-const PAD = { top:32, right:20, bottom:48, left:54 };
+const PAD = { top:32, right:40, bottom:48, left:54 };
 
 const QCOL  = { LH:'#00d4aa', HH:'#ff4e4e', LL:'#6b7280', HL:'#f5a623' };
 const QNAME = {
