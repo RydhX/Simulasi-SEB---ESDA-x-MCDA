@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDSS Blue Ocean — ESDA & VIKOR | Jakarta Selatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #ffffff;
+  --bg2:       #f8f9fa;
+  --bg3:       #eeeeee;
+  --border:    rgba(0,0,0,0.08);
+  --border2:   rgba(0,0,0,0.12);
+  --text:      #1a1a1a;
+  --muted:     #666666;
+  --teal:      #00d4aa;
+  --teal-dim:  rgba(0,212,170,0.15);
+  --teal-glow: rgba(0,212,170,0.25);
+  --red:       #ff4e4e;
+  --red-dim:   rgba(255,78,78,0.12);
+  --amber:     #f5a623;
+  --amber-dim: rgba(245,166,35,0.12);
+  --gray-dim:  rgba(120,120,130,0.12);
+  --blue:      #3b82f6;
+  --blue-dim:  rgba(59,130,246,0.15);
+  --gold:      #f0c040;
+  --gold-dim:  rgba(240,192,64,0.15);
+  --radius:    12px;
+  --radius-lg: 18px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── LAYOUT ── */
+.page { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* ── HERO ── */
+.hero { text-align: center; margin-bottom: 56px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.3);
+  color: var(--teal); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(26px, 5vw, 44px); font-weight: 700;
+  background: linear-gradient(135deg, #00b895 30%, #00d4aa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1.15; margin-bottom: 14px;
+}
+.hero p { color: var(--muted); font-size: 15px; max-width: 540px; margin: 0 auto 28px; }
+.step-pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.step-pill {
+  display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 100px; font-size: 12px; color: var(--muted);
+  cursor: pointer; transition: all 0.2s;
+}
+.step-pill .num {
+  width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; background: var(--bg3); color: var(--muted);
+}
+.step-pill.active, .step-pill:hover {
+  border-color: var(--teal); color: var(--teal); background: var(--teal-dim);
+}
+.step-pill.active .num { background: var(--teal); color: #000; }
+
+/* ── SECTION HEADER ── */
+.section { margin-bottom: 48px; }
+.sec-head { margin-bottom: 20px; }
+.sec-label {
+  font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--teal); margin-bottom: 6px;
+}
+.sec-title { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+.sec-desc { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px;
+}
+.card-sm { padding: 16px 20px; border-radius: var(--radius); }
+
+/* ── ESDA SECTION ── */
+.esda-layout { display: grid; grid-template-columns: 1fr 220px; gap: 20px; }
+@media(max-width:720px){ .esda-layout { grid-template-columns: 1fr; } }
+
+.esda-controls { display: flex; flex-direction: column; gap: 14px; }
+.ctrl-box { background: var(--bg3); border-radius: var(--radius); padding: 14px 16px; border: 1px solid var(--border); }
+.ctrl-title { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; }
+
+.range-wrap { display: flex; align-items: center; gap: 8px; }
+.range-wrap label { font-size: 12px; color: var(--muted); min-width: 48px; }
+input[type=range] {
+  flex: 1; -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 2px; background: var(--bg); outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--teal); border: 2px solid #ffffff; cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.3); }
+.range-val { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--teal); min-width: 32px; text-align: right; }
+
+.quad-legend { display: flex; flex-direction: column; gap: 7px; margin-top: 4px; }
+.qleg { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+.qdot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+.esda-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; }
+.qstat { background: var(--bg); border-radius: 8px; padding: 10px 12px; text-align: center; border: 1px solid var(--border); }
+.qstat-num { font-size: 22px; font-weight: 700; }
+.qstat-lbl { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+#esda-canvas-wrap { position: relative; }
+#esda-canvas { display: block; width: 100%; border-radius: var(--radius); cursor: crosshair; }
+#esda-tip {
+  position: absolute; pointer-events: none; display: none;
+  background: #ffffff; border: 1px solid rgba(0,0,0,0.15);
+  border-radius: var(--radius); padding: 10px 13px;
+  font-size: 12px; z-index: 10; min-width: 170px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+.tip-id { font-weight: 600; font-size: 13px; color: #1a1a1a; margin-bottom: 3px; }
+.tip-loc { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.tip-quad { font-size: 11px; font-weight: 600; margin-bottom: 5px; }
+.tip-row { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--muted); }
+.tip-row span:last-child { color: var(--text); font-family: 'DM Mono', monospace; }
+
+/* ── VIKOR SECTION ── */
+.vikor-layout { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+@media(max-width:720px){ .vikor-layout { grid-template-columns: 1fr; } }
+
+.vikor-ctrl .ctrl-box { margin-bottom: 12px; }
+.weight-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.weight-name { font-size: 13px; color: var(--text); }
+.weight-badge { font-size: 10px; padding: 2px 7px; border-radius: 100px; font-weight: 600; }
+.badge-cost { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,78,78,0.25); }
+.badge-benefit { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(0,212,170,0.25); }
+.weight-pct { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; color: var(--gold); }
+
+.info-box {
+  background: #f0fffe; border-radius: 10px; padding: 12px 14px;
+  border-left: 3px solid var(--teal); font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.info-box strong { color: var(--teal); }
+
+.vikor-results { display: flex; flex-direction: column; gap: 8px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+.vikor-results::-webkit-scrollbar { width: 4px; }
+.vikor-results::-webkit-scrollbar-track { background: var(--bg2); }
+.vikor-results::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.v-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 16px;
+  display: flex; align-items: center; gap: 14px;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.v-card.rank1 {
+  border-color: rgba(240,192,64,0.5); background: linear-gradient(135deg, #fffbea 0%, var(--bg2) 100%);
+  transform: none;
+}
+.v-card .rank-num {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  background: #f0f0f0; color: var(--muted); border: 1px solid var(--border);
+}
+.v-card.rank1 .rank-num { background: var(--gold); color: #000; border-color: var(--gold); font-size: 14px; }
+.v-info { flex: 1; min-width: 0; }
+.v-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+.v-loc { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v-bar-wrap { width: 100%; height: 3px; background: var(--bg3); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.v-bar { height: 100%; border-radius: 2px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+.rank1 .v-bar { background: linear-gradient(90deg, #c8960c, var(--gold)); }
+.v-score { text-align: right; flex-shrink: 0; }
+.v-q { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; }
+.rank1 .v-q { color: var(--gold); }
+.v-slabel { font-size: 10px; color: var(--muted); }
+.v-meta { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+/* ── METHODOLOGY NOTE ── */
+.method-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+@media(max-width:640px){ .method-grid { grid-template-columns: 1fr; } }
+.method-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.method-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--teal); margin-bottom: 6px; }
+.method-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
+.method-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer { text-align: center; color: var(--muted); font-size: 12px; padding-top: 40px; border-top: 1px solid var(--border); margin-top: 60px; }
+footer .brand { color: var(--teal); font-weight: 600; }
+
+/* scrollbar global */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+      Sistem Pendukung Keputusan Spasial (SDSS)
+    </div>
+    <h1>Blue Ocean Strategy<br>Lokasi Kedai Kopi</h1>
+    <p>Simulasi integrasi ESDA (Bivariate Moran's I) dan MCDA (VIKOR) untuk identifikasi lokasi optimal di Jakarta Selatan</p>
+    <div class="step-pills">
+      <div class="step-pill active" onclick="scrollTo('#esda')">
+        <span class="num">1</span> ESDA — Moran Scatterplot
+      </div>
+      <div class="step-pill" onclick="scrollTo('#vikor')">
+        <span class="num">2</span> MCDA — Algoritma VIKOR
+      </div>
+      <div class="step-pill" onclick="scrollTo('#method')">
+        <span class="num">3</span> Metodologi
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 1: ESDA ══ -->
+  <div class="section" id="esda">
+    <div class="sec-head">
+      <div class="sec-label">Langkah 01 — ESDA</div>
+      <div class="sec-title">Bivariate Moran's I — Klasifikasi Kuadran LISA</div>
+      <div class="sec-desc">33 grid kandidat Blue Ocean dipetakan berdasarkan skor suplai (kompetitor) vs. demand (aktivitas). Geser threshold untuk melihat reklasifikasi dinamis.</div>
+    </div>
+    <div class="esda-layout">
+      <div id="esda-canvas-wrap" class="card" style="padding:16px;">
+        <canvas id="esda-canvas"></canvas>
+        <div id="esda-tip">
+          <div class="tip-id" id="tip-id"></div>
+          <div class="tip-loc" id="tip-loc"></div>
+          <div class="tip-quad" id="tip-quad"></div>
+          <div class="tip-row"><span>Suplai (Kompetitor)</span><span id="tip-sup"></span></div>
+          <div class="tip-row"><span>Demand (Aktivitas)</span><span id="tip-dem"></span></div>
+          <div class="tip-row"><span>Jarak Jalan</span><span id="tip-jalan"></span></div>
+          <div class="tip-row"><span>ZNT (Harga Lahan)</span><span id="tip-znt"></span></div>
+          <div class="tip-row"><span>Rank VIKOR</span><span id="tip-rank"></span></div>
+        </div>
+      </div>
+      <div class="esda-controls">
+        <div class="ctrl-box">
+          <div class="ctrl-title">Threshold</div>
+          <div class="range-wrap" style="margin-bottom:12px">
+            <label>Suplai</label>
+            <input type="range" id="sl-x" min="0" max="100" value="50" step="1">
+            <span class="range-val" id="val-x">50</span>
+          </div>
+          <div class="range-wrap">
+            <label>Demand</label>
+            <input type="range" id="sl-y" min="0" max="100" value="50" step="1">
+            <span class="range-val" id="val-y">50</span>
+          </div>
+        </div>
+        <div class="ctrl-box">
+          <div class="ctrl-title">Kuadran LISA</div>
+          <div class="quad-legend">
+            <div class="qleg"><div class="qdot" style="background:#00d4aa"></div>Low-High — <strong>Blue Ocean ★</strong></div>
+            <div class="qleg"><div class="qdot" style="background:#ff4e4e"></div>High-High — Red Ocean</div>
+            <div class="qleg"><div class="qdot" style="background:#f5a623"></div>High-Low</div>
+            <div class="qleg"><div class="qdot" style="background:#6b7280"></div>Low-Low</div>
+          </div>
+        </div>
+        <div class="ctrl-box">
+          <div class="ctrl-title">Distribusi Saat Ini</div>
+          <div class="esda-stats" id="esda-stats"></div>
+        </div>
+        <div class="card card-sm" style="font-size:12px;color:var(--muted);line-height:1.7;">
+          <strong style="color:var(--text);display:block;margin-bottom:4px;">Interpretasi</strong>
+          Titik <strong style="color:var(--teal)">teal/biru</strong> di kuadran <em>Low Suplai – High Demand</em> adalah kandidat Blue Ocean: pasar ramai tapi kompetitor rendah.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 2: VIKOR ══ -->
+  <div class="section" id="vikor">
+    <div class="sec-head">
+      <div class="sec-label">Langkah 02 — MCDA</div>
+      <div class="sec-title">Algoritma VIKOR — Ranking Lokasi Optimal</div>
+      <div class="sec-desc">33 grid dievaluasi menggunakan 3 kriteria. Ubah bobot prioritas untuk melihat bagaimana ranking berubah secara dinamis.</div>
+    </div>
+    <div class="vikor-layout">
+      <div class="vikor-ctrl">
+        <div class="ctrl-box">
+          <div class="ctrl-title">Bobot Kriteria</div>
+          <div style="margin-bottom:16px">
+            <div class="weight-row">
+              <div>
+                <div class="weight-name">C₁ — Aksesibilitas</div>
+                <div style="font-size:11px;color:var(--muted)">Jarak ke jalan raya</div>
+              </div>
+              <span class="weight-badge badge-cost">Cost</span>
+            </div>
+            <div class="range-wrap" style="margin-bottom:4px">
+              <input type="range" id="w-jalan" min="1" max="100" value="40" step="1">
+              <span class="range-val weight-pct" id="pct-jalan">40%</span>
+            </div>
+          </div>
+          <div style="margin-bottom:16px">
+            <div class="weight-row">
+              <div>
+                <div class="weight-name">C₂ — Kompetitor</div>
+                <div style="font-size:11px;color:var(--muted)">Jarak ke saingan terdekat</div>
+              </div>
+              <span class="weight-badge badge-benefit">Benefit</span>
+            </div>
+            <div class="range-wrap" style="margin-bottom:4px">
+              <input type="range" id="w-komp" min="1" max="100" value="40" step="1">
+              <span class="range-val weight-pct" id="pct-komp">40%</span>
+            </div>
+          </div>
+          <div>
+            <div class="weight-row">
+              <div>
+                <div class="weight-name">C₃ — Biaya ZNT</div>
+                <div style="font-size:11px;color:var(--muted)">Harga lahan per m²</div>
+              </div>
+              <span class="weight-badge badge-cost">Cost</span>
+            </div>
+            <div class="range-wrap">
+              <input type="range" id="w-znt" min="1" max="100" value="20" step="1">
+              <span class="range-val weight-pct" id="pct-znt">20%</span>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>Skor Q (0.000)</strong> = kompromi sempurna.<br>
+          Bar menunjukkan tingkat kecocokan (makin panjang = makin baik).
+          <br><br>
+          <strong>v = 0.5</strong> (bobot konsensus mayoritas vs. individu terbaik).
+        </div>
+      </div>
+      <div>
+        <div class="vikor-results" id="vikor-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ SECTION 3: METHODOLOGY ══ -->
+  <div class="section" id="method">
+    <div class="sec-head">
+      <div class="sec-label">Langkah 03 — Metodologi</div>
+      <div class="sec-title">Alur Kerja SDSS</div>
+    </div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-num">01 / GIS Processing</div>
+        <div class="method-title">Grid Heksagon</div>
+        <div class="method-desc">1.598 grid heksagon (~100.000 m² per grid) membagi wilayah Jakarta Selatan. KDE digunakan untuk mengukur intensitas aktivitas spasial.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-num">02 / ESDA</div>
+        <div class="method-title">Bivariate Moran's I</div>
+        <div class="method-desc">Mengidentifikasi autokorelasi spasial antara suplai (densitas kompetitor) dan demand (intensitas aktivitas). Kuadran Low-High = kandidat Blue Ocean.</div>
+      </div>
+      <div class="method-card">
+        <div class="method-num">03 / MCDA</div>
+        <div class="method-title">VIKOR Algorithm</div>
+        <div class="method-desc">Metode kompromi multi-kriteria. Menghitung S (utility), R (regret), dan Q (indeks kompromi) untuk merangking 33 grid kandidat secara objektif.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Simulasi SDSS — Sistem Pendukung Keputusan Spasial<br>
+    <span class="brand">Blue Ocean Strategy · Jakarta Selatan</span> · Data: GIS / KDE / ZNT 2024
+  </footer>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// DATA ASLI (33 Grid Blue Ocean Kandidat)
+// ══════════════════════════════════════════
+const GRIDS = [
+  {id:"AL-25",rank:1, Q:0.000000,S:0.127182,R:0.127182,jalan:216.67,komp:841.75,znt:16500000,kel:"Pejaten Barat",kec:"Pasar Minggu",lat:-6.274309,lon:106.832491},
+  {id:"AK-25",rank:2, Q:0.053273,S:0.159803,R:0.144063,jalan:62.44,  komp:630.01,znt:16500000,kel:"Pejaten Barat",kec:"Pasar Minggu",lat:-6.276074,lon:106.829711},
+  {id:"Y-20", rank:3, Q:0.102066,S:0.215047,R:0.150049,jalan:109.04, komp:621.21,znt:19500000,kel:"Cipete Utara",kec:"Kebayoran Baru",lat:-6.260823,lon:106.797749},
+  {id:"X-20", rank:4, Q:0.149254,S:0.291437,R:0.147260,jalan:200.65, komp:625.31,znt:22000000,kel:"Gandaria Utara",kec:"Kebayoran Baru",lat:-6.259296,lon:106.795084},
+  {id:"Y-19", rank:5, Q:0.188179,S:0.274674,R:0.174761,jalan:74.69,  komp:584.89,znt:31000000,kel:"Pulo",kec:"Kebayoran Baru",lat:-6.25775,lon:106.797738},
+  {id:"X-19", rank:6, Q:0.261350,S:0.388532,R:0.172152,jalan:235.87, komp:588.73,znt:31000000,kel:"Pulo",kec:"Kebayoran Baru",lat:-6.256223,lon:106.795074},
+  {id:"AK-5", rank:7, Q:0.332839,S:0.375411,R:0.216061,jalan:124.59, komp:524.19,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.214626,lon:106.829498},
+  {id:"AK-2", rank:8, Q:0.350756,S:0.319829,R:0.246600,jalan:73.70,  komp:479.30,znt:26000000,kel:"Guntur",kec:"Setiabudi",lat:-6.205028,lon:106.829657},
+  {id:"AK-4", rank:9, Q:0.375639,S:0.388992,R:0.234341,jalan:118.09, komp:497.32,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.211334,lon:106.829613},
+  {id:"AL-5", rank:10,Q:0.418390,S:0.437302,R:0.239620,jalan:177.64, komp:489.56,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.213081,lon:106.832151},
+  {id:"Z-20", rank:11,Q:0.425980,S:0.422008,R:0.249475,jalan:385.91, komp:611.07,znt:19500000,kel:"Cipete Utara",kec:"Kebayoran Baru",lat:-6.259277,lon:106.800402},
+  {id:"AI-13",rank:12,Q:0.451798,S:0.421418,R:0.263782,jalan:122.22, komp:454.05,znt:35500000,kel:"Kuningan Barat",kec:"Mampang Prapatan",lat:-6.239225,lon:106.824012},
+  {id:"X-18", rank:13,Q:0.533052,S:0.484784,R:0.284446,jalan:213.67, komp:423.68,znt:31000000,kel:"Pulo",kec:"Kebayoran Baru",lat:-6.253151,lon:106.795063},
+  {id:"AB-9", rank:14,Q:0.540295,S:0.524317,R:0.273631,jalan:110.80, komp:439.57,znt:55000000,kel:"Senayan",kec:"Kebayoran Baru",lat:-6.224944,lon:106.80538},
+  {id:"AJ-5", rank:15,Q:0.553984,S:0.561008,R:0.267393,jalan:410.71, komp:555.27,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.212879,lon:106.826959},
+  {id:"AJ-4", rank:16,Q:0.587476,S:0.626188,R:0.261319,jalan:391.04, komp:457.67,znt:38000000,kel:"Setiabudi",kec:"Setiabudi",lat:-6.210027,lon:106.826823},
+  {id:"AK-3", rank:17,Q:0.592774,S:0.453356,R:0.328773,jalan:58.50,  komp:358.53,znt:38000000,kel:"Setiabudi",kec:"Setiabudi",lat:-6.208263,lon:106.829096},
+  {id:"AH-13",rank:18,Q:0.621733,S:0.597251,R:0.290820,jalan:328.14, komp:414.31,znt:35500000,kel:"Kuningan Barat",kec:"Mampang Prapatan",lat:-6.237698,lon:106.821347},
+  {id:"Y-18", rank:19,Q:0.624499,S:0.430097,R:0.354772,jalan:40.66,  komp:320.31,znt:31000000,kel:"Pulo",kec:"Kebayoran Baru",lat:-6.254678,lon:106.797728},
+  {id:"AG-12",rank:20,Q:0.638820,S:0.616282,R:0.293034,jalan:351.41, komp:411.05,znt:35500000,kel:"Kuningan Barat",kec:"Mampang Prapatan",lat:-6.23617,lon:106.818936},
+  {id:"AJ-3", rank:21,Q:0.648025,S:0.575488,R:0.313296,jalan:248.94, komp:381.27,znt:38000000,kel:"Setiabudi",kec:"Setiabudi",lat:-6.206734,lon:106.826938},
+  {id:"AK-13",rank:22,Q:0.675349,S:0.513420,R:0.351392,jalan:128.30, komp:325.28,znt:35500000,kel:"Kuningan Barat",kec:"Mampang Prapatan",lat:-6.238986,lon:106.829709},
+  {id:"AM-4", rank:23,Q:0.694361,S:0.650610,R:0.310516,jalan:470.38, komp:414.42,znt:26000000,kel:"Guntur",kec:"Setiabudi",lat:-6.211535,lon:106.834805},
+  {id:"AK-12",rank:24,Q:0.712356,S:0.581461,R:0.346166,jalan:136.23, komp:332.96,znt:48500000,kel:"Kuningan Timur",kec:"Setiabudi",lat:-6.235695,lon:106.829317},
+  {id:"AM-12",rank:25,Q:0.765534,S:0.770540,R:0.304549,jalan:462.13, komp:401.17,znt:48500000,kel:"Kuningan Timur",kec:"Setiabudi",lat:-6.236115,lon:106.83489},
+  {id:"W-19", rank:26,Q:0.773036,S:0.687900,R:0.339514,jalan:510.52, komp:371.69,znt:22000000,kel:"Gandaria Utara",kec:"Kebayoran Baru",lat:-6.257768,lon:106.79242},
+  {id:"AF-11",rank:27,Q:0.782512,S:0.781125,R:0.309858,jalan:469.47, komp:443.05,znt:55000000,kel:"Senayan",kec:"Kebayoran Baru",lat:-6.23157,lon:106.816262},
+  {id:"AI-4", rank:28,Q:0.790353,S:0.674255,R:0.354059,jalan:347.19, komp:321.36,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.211572,lon:106.824169},
+  {id:"AI-5", rank:29,Q:0.792983,S:0.742792,R:0.329891,jalan:497.20, komp:379.95,znt:35500000,kel:"Karet",kec:"Setiabudi",lat:-6.214645,lon:106.823927},
+  {id:"AA-19",rank:30,Q:0.808563,S:0.653410,R:0.371783,jalan:555.17, komp:450.73,znt:19500000,kel:"Cipete Utara",kec:"Kebayoran Baru",lat:-6.257732,lon:106.803056},
+  {id:"AM-13",rank:31,Q:0.895313,S:0.735138,R:0.388586,jalan:290.20, komp:270.61,znt:48500000,kel:"Kuningan Timur",kec:"Setiabudi",lat:-6.239187,lon:106.834901},
+  {id:"AJ-6", rank:32,Q:0.963102,S:0.803597,R:0.400000,jalan:433.85, komp:253.84,znt:39500000,kel:"Karetkuningan",kec:"Setiabudi",lat:-6.216172,lon:106.826844},
+  {id:"AE-9", rank:33,Q:1.000000,S:0.857491,R:0.400000,jalan:594.22, komp:463.30,znt:55000000,kel:"Senayan",kec:"Kebayoran Baru",lat:-6.226971,lon:106.813587},
+];
+
+// ── normalize: map raw values to 0-100 score for scatterplot ──
+// suplai score: lower kompetitor distance = higher supply
+const kompMin = Math.min(...GRIDS.map(g=>g.komp));
+const kompMax = Math.max(...GRIDS.map(g=>g.komp));
+// demand score: use VIKOR S inverted + jalan normalized
+const sMin = Math.min(...GRIDS.map(g=>g.S));
+const sMax = Math.max(...GRIDS.map(g=>g.S));
+const jalanMin = Math.min(...GRIDS.map(g=>g.jalan));
+const jalanMax = Math.max(...GRIDS.map(g=>g.jalan));
+
+// Suplai (kompetitor score): makin dekat kompetitor → suplai tinggi = lower distance → higher score
+function suplaiScore(g){ return Math.round(100 * (1 - (g.komp - kompMin)/(kompMax - kompMin))); }
+// Demand score: inverse of VIKOR S (lower S = better demand profile)
+function demandScore(g){ return Math.round(100 * (1 - (g.S - sMin)/(sMax - sMin))); }
+
+const pts = GRIDS.map(g => ({
+  ...g,
+  sx: suplaiScore(g),
+  dy: demandScore(g),
+}));
+
+// ════════════════════════════
+// ESDA CANVAS
+// ════════════════════════════
+const cnv = document.getElementById('esda-canvas');
+const ctx = cnv.getContext('2d');
+const tipEl = document.getElementById('esda-tip');
+const wrap = document.getElementById('esda-canvas-wrap');
+
+let thX = 50, thY = 50;
+let drawnPts = [];
+const dpr = window.devicePixelRatio || 1;
+let W, H;
+const PAD = { top:32, right:20, bottom:48, left:54 };
+
+const QCOL  = { LH:'#00d4aa', HH:'#ff4e4e', LL:'#6b7280', HL:'#f5a623' };
+const QNAME = {
+  LH:'Low Suplai – High Demand (Blue Ocean ★)',
+  HH:'High Suplai – High Demand (Red Ocean)',
+  LL:'Low Suplai – Low Demand',
+  HL:'High Suplai – Low Demand'
+};
+const QBG = {
+  LH:'rgba(0,212,170,0.06)', HH:'rgba(255,78,78,0.06)',
+  LL:'rgba(107,114,128,0.05)', HL:'rgba(245,166,35,0.06)'
+};
+
+function quad(sx, dy){ 
+  if(sx < thX && dy >= thY) return 'LH';
+  if(sx >= thX && dy >= thY) return 'HH';
+  if(sx < thX && dy < thY)  return 'LL';
+  return 'HL';
+}
+
+function px(sx){ return PAD.left + (sx/100)*(W-PAD.left-PAD.right); }
+function py(dy){ return H - PAD.bottom - (dy/100)*(H-PAD.top-PAD.bottom); }
+
+function initCanvas(){
+  W = wrap.getBoundingClientRect().width;
+  H = Math.min(W*0.75, 440);
+  cnv.width  = W * dpr; cnv.height = H * dpr;
+  cnv.style.width  = W+'px'; cnv.style.height = H+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+function drawESDA(){
+  ctx.clearRect(0,0,W,H);
+
+  const txpx = px(thX), typx = py(thY);
+  const pW = W-PAD.left-PAD.right, pH = H-PAD.top-PAD.bottom;
+
+  // quadrant backgrounds
+  ctx.fillStyle = QBG['LL']; ctx.fillRect(PAD.left, typx, txpx-PAD.left, H-PAD.bottom-typx);
+  ctx.fillStyle = QBG['LH']; ctx.fillRect(PAD.left, PAD.top, txpx-PAD.left, typx-PAD.top);
+  ctx.fillStyle = QBG['HH']; ctx.fillRect(txpx, PAD.top, W-PAD.right-txpx, typx-PAD.top);
+  ctx.fillStyle = QBG['HL']; ctx.fillRect(txpx, typx, W-PAD.right-txpx, H-PAD.bottom-typx);
+
+  // grid
+  ctx.strokeStyle = 'rgba(0,0,0,0.05)'; ctx.lineWidth = 0.5;
+  for(let i=0;i<=10;i++){
+    const gx = PAD.left+(i/10)*pW, gy = PAD.top+(i/10)*pH;
+    ctx.beginPath(); ctx.moveTo(gx,PAD.top); ctx.lineTo(gx,H-PAD.bottom); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PAD.left,gy); ctx.lineTo(W-PAD.right,gy); ctx.stroke();
+  }
+
+  // axes
+  ctx.strokeStyle = 'rgba(0,0,0,0.15)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD.left,PAD.top); ctx.lineTo(PAD.left,H-PAD.bottom); ctx.lineTo(W-PAD.right,H-PAD.bottom); ctx.stroke();
+
+  // threshold lines
+  ctx.setLineDash([5,4]); ctx.strokeStyle = 'rgba(0,0,0,0.2)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(txpx,PAD.top); ctx.lineTo(txpx,H-PAD.bottom); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(PAD.left,typx); ctx.lineTo(W-PAD.right,typx); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // axis labels
+  ctx.fillStyle = '#666666';
+  ctx.font = '10px Sora, sans-serif'; ctx.textAlign='center';
+  for(let i=0;i<=5;i++){
+    const v=i*20;
+    ctx.fillText(v, PAD.left+(v/100)*pW, H-PAD.bottom+14);
+    ctx.textAlign='right';
+    ctx.fillText(v, PAD.left-6, PAD.top+(1-v/100)*pH+4);
+    ctx.textAlign='center';
+  }
+  ctx.fillStyle='#666666';
+  ctx.font='11px Sora,sans-serif';
+  ctx.fillText('Suplai (Kompetitor Score → tinggi = banyak saingan)', PAD.left+pW/2, H-PAD.bottom+30);
+  ctx.save(); ctx.translate(14, PAD.top+pH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Demand (Aktivitas Score)', 0, 0); ctx.restore();
+
+  // quadrant labels
+  ctx.font='10px Sora,sans-serif'; ctx.fillStyle='rgba(0,212,170,0.6)'; ctx.textAlign='left';
+  ctx.fillText('Blue Ocean ★', PAD.left+6, PAD.top+14);
+  ctx.fillStyle='rgba(255,78,78,0.6)'; ctx.textAlign='right';
+  ctx.fillText('Red Ocean', W-PAD.right-6, PAD.top+14);
+  ctx.fillStyle='rgba(107,114,128,0.5)'; ctx.textAlign='left';
+  ctx.fillText('Low-Low', PAD.left+6, H-PAD.bottom-7);
+  ctx.textAlign='right';
+  ctx.fillText('High Suplai–Low Demand', W-PAD.right-6, H-PAD.bottom-7);
+
+  // points
+  drawnPts = pts.map(g => {
+    const q = quad(g.sx, g.dy);
+    const gx = px(g.sx), gy = py(g.dy);
+    ctx.beginPath(); ctx.arc(gx,gy,5.5,0,Math.PI*2);
+    ctx.fillStyle = QCOL[q]; ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.5; ctx.stroke();
+    // highlight top 5
+    if(g.rank <= 5){
+      ctx.beginPath(); ctx.arc(gx,gy,8,0,Math.PI*2);
+      ctx.strokeStyle = QCOL[q]; ctx.lineWidth = 1.5;
+      ctx.globalAlpha = 0.45; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    return {...g, gx, gy, q};
+  });
+
+  updateESDAStats();
+}
+
+function updateESDAStats(){
+  const cnt = {LH:0,HH:0,LL:0,HL:0};
+  drawnPts.forEach(p=>cnt[p.q]++);
+  const colors = {LH:'var(--teal)',HH:'var(--red)',LL:'var(--muted)',HL:'var(--amber)'};
+  const labels = {LH:'Blue Ocean',HH:'Red Ocean',LL:'Low-Low',HL:'High-Low'};
+  document.getElementById('esda-stats').innerHTML =
+    ['LH','HH','LL','HL'].map(q=>`
+      <div class="qstat">
+        <div class="qstat-num" style="color:${colors[q]}">${cnt[q]}</div>
+        <div class="qstat-lbl">${labels[q]}</div>
+      </div>`).join('');
+}
+
+// hover
+cnv.addEventListener('mousemove', e=>{
+  const r = cnv.getBoundingClientRect();
+  const mx = e.clientX-r.left, my = e.clientY-r.top;
+  let found = null;
+  for(const p of drawnPts){
+    if(Math.hypot(p.gx-mx, p.gy-my)<10){ found=p; break; }
+  }
+  if(found){
+    document.getElementById('tip-id').textContent   = found.id;
+    document.getElementById('tip-loc').textContent  = found.kel+', '+found.kec;
+    document.getElementById('tip-quad').style.color = QCOL[found.q];
+    document.getElementById('tip-quad').textContent = QNAME[found.q];
+    document.getElementById('tip-sup').textContent  = found.sx+' pts';
+    document.getElementById('tip-dem').textContent  = found.dy+' pts';
+    document.getElementById('tip-jalan').textContent= found.jalan.toFixed(0)+' m';
+    document.getElementById('tip-znt').textContent  = 'Rp '+found.znt.toLocaleString('id');
+    document.getElementById('tip-rank').textContent = '#'+found.rank+' (Q='+found.Q.toFixed(3)+')';
+    let lft = found.gx+14, top = found.gy-14;
+    if(lft+185>W) lft=found.gx-195;
+    if(top+160>H) top=found.gy-160;
+    tipEl.style.left=lft+'px'; tipEl.style.top=top+'px'; tipEl.style.display='block';
+    cnv.style.cursor='pointer';
+  } else {
+    tipEl.style.display='none'; cnv.style.cursor='crosshair';
+  }
+});
+cnv.addEventListener('mouseleave',()=>tipEl.style.display='none');
+
+document.getElementById('sl-x').addEventListener('input',function(){
+  thX=+this.value; document.getElementById('val-x').textContent=thX; drawESDA();
+});
+document.getElementById('sl-y').addEventListener('input',function(){
+  thY=+this.value; document.getElementById('val-y').textContent=thY; drawESDA();
+});
+
+// Debounce resize untuk menghindari lag
+let resizeTimeout;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(()=>{ 
+    initCanvas(); 
+    drawESDA(); 
+  }, 200);
+});
+
+
+// ════════════════════════════
+// VIKOR ENGINE
+// ════════════════════════════
+function runVIKOR(){
+  const rawJ = parseInt(document.getElementById('w-jalan').value);
+  const rawK = parseInt(document.getElementById('w-komp').value);
+  const rawZ = parseInt(document.getElementById('w-znt').value);
+  const tot = rawJ+rawK+rawZ;
+  const wJ=rawJ/tot, wK=rawK/tot, wZ=rawZ/tot;
+
+  document.getElementById('pct-jalan').textContent = (wJ*100).toFixed(1)+'%';
+  document.getElementById('pct-komp').textContent  = (wK*100).toFixed(1)+'%';
+  document.getElementById('pct-znt').textContent   = (wZ*100).toFixed(1)+'%';
+
+  // ideal best/worst
+  const bJ = Math.min(...GRIDS.map(g=>g.jalan)); // cost
+  const wrstJ= Math.max(...GRIDS.map(g=>g.jalan));
+  const bK = Math.max(...GRIDS.map(g=>g.komp));  // benefit
+  const wrstK= Math.min(...GRIDS.map(g=>g.komp));
+  const bZ = Math.min(...GRIDS.map(g=>g.znt));   // cost
+  const wrstZ= Math.max(...GRIDS.map(g=>g.znt));
+
+  const data = GRIDS.map(g=>{
+    const dJ = (wrstJ===bJ)?0:(g.jalan-bJ)/(wrstJ-bJ);
+    const dK = (bK===wrstK)?0:(bK-g.komp)/(bK-wrstK);
+    const dZ = (wrstZ===bZ)?0:(g.znt-bZ)/(wrstZ-bZ);
+    const vJ=wJ*dJ, vK=wK*dK, vZ=wZ*dZ;
+    const S=vJ+vK+vZ;
+    const R=Math.max(vJ,vK,vZ);
+    return {...g,S,R};
+  });
+
+  const Ss=Math.min(...data.map(d=>d.S)), Sm=Math.max(...data.map(d=>d.S));
+  const Rs=Math.min(...data.map(d=>d.R)), Rm=Math.max(...data.map(d=>d.R));
+  const v=0.5;
+
+  data.forEach(d=>{
+    const tS=(Sm===Ss)?0:(d.S-Ss)/(Sm-Ss);
+    const tR=(Rm===Rs)?0:(d.R-Rs)/(Rm-Rs);
+    d.Q_dyn = v*tS+(1-v)*tR;
+  });
+
+  data.sort((a,b)=>a.Q_dyn-b.Q_dyn);
+
+  const container = document.getElementById('vikor-results');
+  container.innerHTML = '';
+  data.forEach((d,i)=>{
+    const match = Math.max(0,(1-d.Q_dyn)*100);
+    const isFirst = i===0;
+    const barColor = isFirst?'linear-gradient(90deg,#c8960c,var(--gold))':'linear-gradient(90deg,#1c5b8a,var(--blue))';
+    container.innerHTML += `
+      <div class="v-card ${isFirst?'rank1':''}">
+        <div class="rank-num">${isFirst?'★':i+1}</div>
+        <div class="v-info">
+          <div class="v-name">${d.id} ${isFirst?'<span style="color:var(--gold);font-size:11px;">— Rekomendasi Utama</span>':''}</div>
+          <div class="v-loc">${d.kel}, ${d.kec}</div>
+          <div class="v-bar-wrap"><div class="v-bar" style="width:${match.toFixed(1)}%;background:${barColor}"></div></div>
+          <div class="v-meta">S=${d.S.toFixed(3)} · R=${d.R.toFixed(3)} · Jalan ${d.jalan.toFixed(0)}m · Komp ${d.komp.toFixed(0)}m</div>
+        </div>
+        <div class="v-score">
+          <div class="v-q">${d.Q_dyn.toFixed(3)}</div>
+          <div class="v-slabel">Skor Q</div>
+        </div>
+      </div>`;
+  });
+}
+
+['w-jalan','w-komp','w-znt'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', runVIKOR);
+});
+
+function scrollTo(id){
+  document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+// ── INIT ──
+initCanvas();
+drawESDA();
+runVIKOR();
+</script>
+</body>
+</html>
